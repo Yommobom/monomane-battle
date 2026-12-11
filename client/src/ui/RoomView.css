@@ -1,4 +1,177 @@
-.room-view label { font-weight: 700; }
-.room-view input { width: 100%; padding: 12px; border: 1px solid #8c9db0; border-radius: 7px; font-size: 1.2rem; }
-.room-code-display { display: flex; flex-direction: column; gap: 12px; text-align: center; }
-.invite-code { display: block; padding: 10px; border-radius: 8px; background: #cee4ff; font-size: clamp(2rem, 9vw, 3rem); font-weight: 800; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+/* client/src/ui/RoomView.css */
+.room-stage {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  margin: -24px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  background-color: #fefce8;
+  background-image: radial-gradient(#fde047 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+/* 背景を横に流れる彩度を落としたポーズ人たち */
+.pose-marquee-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6vh 0;
+  overflow: hidden;
+}
+
+.marquee-row {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 26s linear infinite;
+}
+
+.marquee-track.reverse {
+  animation: marqueeRight 30s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding-right: 64px;
+}
+
+@keyframes marqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-33.333%); }
+  100% { transform: translateX(0); }
+}
+
+/* タイトル画面より彩度を落とした落ち着いたくすみカラー */
+.muted-pose-char {
+  width: clamp(64px, 8vw, 96px);
+  height: auto;
+  fill: #d6b8a2;
+  stroke: #57534e;
+  color: #d6b8a2;
+  opacity: 0.45;
+  filter: drop-shadow(3px 3px 0px rgba(87, 83, 78, 0.35));
+}
+
+.muted-pose-char circle,
+.muted-pose-char rect {
+  stroke-width: 5px;
+}
+
+/* お家シルエットのカードコンテナ */
+.house-card-wrapper {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 460px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(7px 7px 0px #111827);
+}
+
+.house-roof {
+  width: 106%;
+  height: auto;
+  display: block;
+  margin-bottom: -3px;
+  z-index: 2;
+}
+
+.house-body {
+  width: 94%;
+  background: #ffffff;
+  border: 3px solid #111827;
+  border-top: none;
+  border-radius: 0 0 18px 18px;
+  overflow: hidden;
+}
+
+.house-header-banner {
+  margin: 0;
+  background: #111827;
+  color: #facc15;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+/* 招待コード表示エリア */
+.room-code-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.room-code-display h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.room-code-box {
+  width: 100%;
+  background: #dbeafe;
+  border: 3px solid #111827;
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.invite-code {
+  display: block;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  letter-spacing: 0.18em;
+  color: #111827;
+  margin-left: 0.18em; /* letter-spacing分の右ズレ補正 */
+}
+
+.player-count-text {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+/* ボタンに見えない「相手を待っています...」表示 */
+.waiting-text-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px 2px;
+  color: #4b5563;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.waiting-dots span {
+  display: inline-block;
+  animation: dotBounce 1.2s infinite ease-in-out;
+}
+
+.waiting-dots span:nth-child(2) { animation-delay: 0.2s; }
+.waiting-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-5px); }
+}
